@@ -1,9 +1,13 @@
 ---
 title: "Activity 3: Data visualization: fundamentals of ggplot"
 subtitle: Jan. 12th, 2026, Calvin Munson
-format: markdown_github
+format: pdf
+  pdf: default
+  gfm: default
 editor: visual
 ---
+
+Piper M and Ambrosio R
 
 # National Park Visitation Data
 
@@ -62,9 +66,9 @@ Great! It looks like we have a dataframe with 7 columns of data. This dataset is
 ### Q1: Fetch column names
 
 Dataframes can be very large and have many columns; it is sometimes useful to be able to concisely see all of the column names of a dataframe. Just like with the `head()` function earlier, use the `colnames()` function to retrieve and look at a vector of all of the column names of this dataframe.
-
+colnames(ci_np)
 ```{r q1}
-
+colnames(ci_np)
 ```
 
 ## Graphing basics
@@ -116,7 +120,8 @@ ggplot(data = ci_np, mapping = aes(x = year, y = visitors)) +
 Replicate the same graph, but this time with a line graph.
 
 ```{r}
-
+ggplot(data = ci_np, mapping = aes(x = year, y = visitors)) +
+  geom_line()
 ```
 
 You can add multiple geoms to one graph by simply adding another line with a `+`. This layers the additional geoms on top of the ones that come before it, so if you want to change the order of the geoms (e.g. putting the line underneath the points, which may be relevant if you add color...), just make sure the "bottom" layer comes first in the code.
@@ -199,6 +204,8 @@ ggplot(ci_np, aes(x = year, y = visitors)) +
 Let's go back to the lineplot. Create the lineplot, but this time, with a dashed linetype and a different colored line.
 
 ```{r}
+ggplot(data = ci_np, mapping = aes(x = year, y = visitors)) +
+  geom_line(linetype=2, color= "green")
 
 ```
 
@@ -260,7 +267,8 @@ It seems immediately clear that some of the stretches of points belong to separa
 Duplicate the scatterplot from above, but make the color of points vary with the park name.
 
 ```{r include = TRUE}
-
+ggplot(data = ca_np, mapping = aes(x = year, y = visitors,color=park_name)) +
+  geom_point()
 
 ```
 
@@ -294,15 +302,38 @@ This makes the dynamics for the less popular parks much more clear, but be caref
 
 In this next part of the activity, you will take what you have learned - from reading in data to modifying graphs - and apply it to a new dataset about abalone landings in California: `abalone_landings.csv`. Work together to do the three things below, and come to us if you have any questions.
 
+abalone_landings <- read.csv("abalone_landings.csv")
+
 ### Q6 Write a research question
+Why is the rate of the black abalone declining at a faster rate than the other species? 
 
 Explore this dataset a little bit and then write a research question that you would like to answer.
-
+colnames(abalone_landings)
 ### Q7 Make a graph to answer your question
+
+ggplot(data = abalone_landings)
+ggplot(data = abalone_landings, mapping = aes(x = Year, y = Abalone_Landings_lbs)) 
+ggplot(data = abalone_landings, mapping = aes(x = Year, y = Abalone_Landings_lbs)) +
+  geom_point()
+```{r}
+
+ ggplot(data = abalone_landings, mapping = aes(x = Year, y = Abalone_Landings_lbs, color=Abalone_Species, shape=Abalone_Species)) +
+  geom_point() +
+  geom_smooth(method="lm") 
+
+ggsave("AbalonePlot1.png",width=5, height=4, units="in")
+```
+
+
+
+
 
 Use what you have learned to make a graph to answer that question. Try and add a personal twist to the graph (but no stress - the next activity will be all about customizing graphs and making them prettier/more readable!).
 
 After you have made a graph, write 1) a sentence or two about what you have learned from the graph and 2) a follow-up research question (is there additional data that you might want to acquire for your follow-up question?).
+
+I have learned that the black abalone is decreasing quicker than the other species. I also learned that white abalone is critically endangered and maintains that status. 
+Follow up research: How does black abalone life history affect their population numbers? 
 
 ### Q8 Export the graph
 
